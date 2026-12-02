@@ -7,9 +7,26 @@
 </div>
 {% endblock %}
 {% block content %}
-<div class="content">
-    {{ personal_description|linebreaks }}
-</div>
+<section class="about">
+    <span class="about-label">About me</span>
+    <h1 class="about-title">{{ greeting }}</h1>
+    <p class="about-lead">{{ intro }}</p>
+
+    <ul class="affiliations">
+        {% for a in affiliations %}
+        <li>
+            <a class="affiliation" href="{{ a.url }}" target="_blank" rel="noopener">
+                <span class="affiliation__role">{{ a.role }}</span>
+                <span class="affiliation__short">{{ a.short }}</span>
+                <span class="affiliation__name">{{ a.name }}</span>
+                <span class="affiliation__visit">Visit website <span aria-hidden="true">↗</span></span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <p class="about-outro">{{ outro }}</p>
+</section>
 <div class="bg bg-{{ bg1 }}">
 </div>
 <div class="content">
@@ -35,13 +52,12 @@
 
 <div class="bg bg-{{ bg2 }}"></div>
 
-<div class="projects-header">
-    <span class="projects-label">A SELECTION OF MY</span>
-    <h2 class="projects-title">Projects</h2>
-</div>
-
 <div class="projects-wrapper">
     <section class="projects-section">
+        <div class="projects-header">
+            <span class="projects-label">A SELECTION OF MY</span>
+            <h2 class="projects-title">Projects</h2>
+        </div>
         <div class="projects-track">
             {% for project in projects %}
             <article class="project-card" data-index="{{ forloop.counter }}">

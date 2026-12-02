@@ -55,11 +55,32 @@ PROJECTS = [
 
 
 class Personal:
-    description = """
-    Hey! I'm Adrian.
-    I am a student of Computational Linguistics and Computer Science in Munich.
-    Welcome to my personal website!
-    """.strip()
+    greeting = "Hey! I'm Adrian."
+
+    intro = "I am a PhD student in Munich."
+
+    affiliations = [
+        {
+            "short": "relAI",
+            "name": "Konrad Zuse School of Excellence in Reliable AI",
+            "role": "PhD program",
+            "url": "https://zuseschoolrelai.de/",
+        },
+        {
+            "short": "CIS",
+            "name": "Center for Information and Language Processing, LMU Munich",
+            "role": "Home institute",
+            "url": "https://www.cis.lmu.de/",
+        },
+        {
+            "short": "MCML",
+            "name": "Munich Center for Machine Learning",
+            "role": "Affiliation",
+            "url": "https://mcml.ai/",
+        },
+    ]
+
+    outro = "Welcome to my personal website!"
 
     interest_title = """
     These are my main fields of interest:
